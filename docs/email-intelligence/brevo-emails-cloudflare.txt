@@ -1,0 +1,5 @@
+; Brevo: emails.gilberto-souza.com
+; Import into gilberto-souza.com with Proxy imported DNS records UNCHECKED.
+emails.gilberto-souza.com. 300 IN TXT "brevo-code:6e8c93ec5cce8006ad39daf71c25db27"
+brevo1._domainkey.emails.gilberto-souza.com. 300 IN CNAME b1.emails-gilberto-souza-com.dkim.brevo.com.
+brevo2._domainkey.emails.gilberto-souza.com. 300 IN CNAME b2.emails-gilberto-souza-com.dkim.brevo.com.

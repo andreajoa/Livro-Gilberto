@@ -3,49 +3,59 @@ import { useState } from 'react'
 import { fetchAddressByCEP, calculateShipping } from '../services/shipping'
 import { useCart } from '../context/CartContext'
 
-export default function ShippingCalculator() {
+export default function ShippingCalculator({ onSelectShipping }) {
   const { setShipping } = useCart()
   const [cep, setCep] = useState('')
   const [address, setAddress] = useState(null)
   const [options, setOptions] = useState(null)
-  const [selected, setSelected] = useState(null)
-  const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const formatCEP = (val) =>
-    val.replace(/\D/g, '').replace(/^(\d{5})(\d)/, '$1-$2').slice(0, 9)
+  const formatCEP = (val) => val.replace(/\D/g, '').replace(/^(\d{5})(\d)/, '$1-$2').slice(0, 9)
 
   const handleCalculate = async () => {
     const clean = cep.replace(/\D/g, '')
     if (clean.length !== 8) return setError('Digite um CEP válido com 8 dígitos.')
+    
     setLoading(true)
     setError('')
     setOptions(null)
-    setSelected(null)
-    setShipping(null)
+    setAddress(null)
+    
     try {
       const addr = await fetchAddressByCEP(clean)
       setAddress(addr)
       const opts = calculateShipping(addr.uf, clean)
       setOptions(opts)
     } catch (e) {
-      setError(e.message)
+      setError('Erro ao buscar endereço. Verifique o CEP.')
     } finally {
       setLoading(false)
     }
   }
 
   const handleSelect = (type) => {
-    setSelected(type)
-    setShipping(options[type])
+    if (options && onSelectShipping) {
+      onSelectShipping(options[type])
+    }
   }
 
   return (
-    <div className="shipping-calc">
-      <p className="shipping-title">📦 Calcular Frete</p>
-      <p className="shipping-origin">Enviado de Santana de Parnaíba — SP</p>
-
-      <div className="cep-row">
+    <div className="shipping-calc" style={{
+      background: 'rgba(212,165,116,0.05)',
+      border: '1px solid rgba(212,165,116,0.15)',
+      borderRadius: 12,
+      padding: 24
+    }}>
+      <p style={{ fontSize: 13, color: '#D4A574', fontWeight: 700, margin: '0 0 16px', display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span style={{ fontSize: 16 }}></span>
+        Calcular Frete
+      </p>
+      <p style={{ fontSize: 12, color: '#888', margin: '0 0 16px' }}>
+        Enviado de Santana de Parnaíba — SP
+      </p>
+      
+      <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
         <input
           type="text"
           placeholder="00000-000"
@@ -53,46 +63,92 @@ export default function ShippingCalculator() {
           onChange={e => setCep(formatCEP(e.target.value))}
           onKeyDown={e => e.key === 'Enter' && handleCalculate()}
           maxLength={9}
-          className="cep-input"
+          style={{
+            flex: 1,
+            padding: '14px 16px',
+            background: 'rgba(255,255,255,0.05)',
+            border: '1px solid rgba(212,165,116,0.2)',
+            borderRadius: 10,
+            color: '#fff',
+            fontSize: 14,
+            outline: 'none'
+          }}
         />
         <button
           onClick={handleCalculate}
           disabled={loading}
-          className="cep-btn"
+          style={{
+            padding: '14px 28px',
+            background: loading ? 'rgba(212,165,116,0.3)' : 'linear-gradient(135deg, #D4A574, #C9A962)',
+            border: 'none',
+            borderRadius: 10,
+            color: loading ? '#888' : '#0a0a0a',
+            fontSize: 14,
+            fontWeight: 800,
+            cursor: loading ? 'not-allowed' : 'pointer',
+            whiteSpace: 'nowrap',
+            boxShadow: '0 4px 12px rgba(212,165,116,0.3)'
+          }}
         >
           {loading ? '...' : 'Calcular'}
         </button>
       </div>
-
-      {error && <p className="cep-error">⚠️ {error}</p>}
-
+      
+      {error && (
+        <p style={{ color: '#ef4444', fontSize: 12, margin: '0 0 16px' }}>⚠️ {error}</p>
+      )}
+      
       {address && (
-        <p className="cep-address">
-          📍 {address.localidade} — {address.uf}
+        <p style={{ color: '#D4A574', fontSize: 13, margin: '0 0 16px' }}>
+           {address.localidade} — {address.uf}
         </p>
       )}
-
+      
       {options && (
-        <div className="shipping-options">
-          {Object.values(options).map(opt => (
-            <div
-              key={opt.type}
-              className={`shipping-option ${selected === opt.type ? 'selected' : ''}`}
-              onClick={() => handleSelect(opt.type)}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {Object.values(options).map(option => (
+            <div 
+              key={option.type}
+              onClick={() => handleSelect(option.type)}
+              style={{
+                padding: '16px',
+                background: 'rgba(212,165,116,0.08)',
+                border: '1px solid rgba(212,165,116,0.2)',
+                borderRadius: 10,
+                cursor: 'pointer',
+                transition: 'all 0.3s ease',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(212,165,116,0.4)'
+                e.currentTarget.style.background = 'rgba(212,165,116,0.12)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(212,165,116,0.2)'
+                e.currentTarget.style.background = 'rgba(212,165,116,0.08)'
+              }}
             >
               <div>
-                <span className="opt-name">{opt.name}</span>
-                <span className="opt-days">🏱 {opt.days} dias úteis</span>
+                <p style={{ fontSize: 13, color: '#fff', fontWeight: 700, margin: '0 0 4px' }}>
+                  {option.name}
+                </p>
+                <p style={{ fontSize: 12, color: '#888', margin: 0 }}>
+                   {option.days} dias úteis
+                </p>
               </div>
-              <span className="opt-price">R$ {opt.price.toFixed(2)}</span>
+              <span style={{ fontSize: 18, fontWeight: 900, color: '#D4A574' }}>
+                R$ {option.price.toFixed(2)}
+              </span>
             </div>
           ))}
         </div>
       )}
-
+      
       {!options && !loading && (
-        <p className="cep-hint">
-          <a href="https://buscacepinter.correios.com.br" target="_blank" rel="noreferrer">
+        <p style={{ fontSize: 11, color: '#888', marginTop: 12 }}>
+          <a href="https://buscacepinter.correios.com.br" target="_blank" rel="noreferrer" style={{ color: '#D4A574' }}>
             Não sei meu CEP
           </a>
         </p>

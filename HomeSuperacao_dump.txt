@@ -1,0 +1,226 @@
+"use client"
+import { useState } from 'react'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { ArrowRight, Package, RotateCcw, Shield, Check } from 'lucide-react'
+import AddToCartButton from '../components/AddToCartButton'
+import BeforeAfterSlider from '../components/BeforeAfterSlider'
+
+export default function HomeSuperacao() {
+  const [openFaq, setOpenFaq] = useState(null)
+
+  const faq = [
+    { q: 'O livro é enviado para todo o Brasil?', a: 'Sim! Embalamos com cuidado e enviamos pelos Correios (PAC ou SEDEX) para qualquer endereço do país. Você recebe o código de rastreamento por e-mail.' },
+    { q: 'Como recebo o eBook digital?', a: 'Imediatamente após a confirmação do pagamento, você recebe um e-mail com um link exclusivo e seguro para baixar o arquivo PDF do livro.' },
+    { q: 'Tem versão em áudio (audiobook)?', a: 'Para este lançamento, o "Superação" está disponível apenas no formato físico e eBook (PDF). O foco é na leitura e reflexão profunda.' },
+    { q: 'E se eu não gostar do livro?', a: 'Oferecemos garantia incondicional de 14 dias. Se não sentir que o livro agregou valor à sua jornada, devolvemos 100% do seu dinheiro.' },
+    { q: 'O livro estará disponível em outros idiomas?', a: 'Por enquanto, o lançamento é exclusivo em Português. Estamos avaliando a demanda para futuras traduções.' }
+  ]
+
+  return (
+    <div style={{ backgroundColor: '#0D1B3E', color: '#FFFFFF', minHeight: '100vh', fontFamily: "'Jost', sans-serif" }}>
+      
+      {/* ════════════════════════════════════════
+          1. HERO: Gancho + Promessa
+      ════════════════════════════════════════ */}
+      <section style={{ position: 'relative', padding: '80px 6vw 60px', overflow: 'hidden', textAlign: 'center' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 0%, rgba(255,184,0,0.1) 0%, transparent 50%)' }} />
+        
+        <div style={{ position: 'relative', zIndex: 2, maxWidth: 900, margin: '0 auto' }}>
+          <span style={{ fontSize: 11, letterSpacing: 4, color: '#FFB800', fontWeight: 700, textTransform: 'uppercase', display: 'block', marginBottom: 20 }}>
+            Gilberto de Souza
+          </span>
+          <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1, color: '#fff', marginBottom: 24 }}>
+            VOCÊ CONSEGUE IMAGINAR COMO<br />
+            <span style={{ color: '#FFB800' }}>SUA VIDA SERIA</span> SE A DOR<br />
+            DEIXASSE DE CONTROLAR VOCÊ?
+          </h1>
+          <p style={{ fontSize: 16, color: '#B8C8E0', lineHeight: 1.7, maxWidth: 700, margin: '0 auto 32px' }}>
+            Arraste a imagem e veja a diferença entre o homem que acreditava que havia perdido tudo e o homem que descobriu que ainda podia reconstruir sua vida.
+          </p>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════
+          2. SLIDER INTERATIVO ANTES/DEPOIS
+      ════════════════════════════════════════ */}
+      <section style={{ padding: '0 6vw 100px' }}>
+        <BeforeAfterSlider />
+      </section>
+
+      {/* ════════════════════════════════════════
+          3. O LIVRO QUE SEPARA ESSES DOIS HOMENS
+      ═══════════════════════════════════════ */}
+      <section style={{ background: 'linear-gradient(180deg, #0A1628 0%, #0D1B3E 100%)', padding: '100px 6vw' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 60, alignItems: 'center' }}>
+          
+          {/* Imagem do Livro */}
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <motion.img 
+              src="/books/superacao/book-front.png" 
+              alt="Capa do livro Superação"
+              initial={{ y: 40, opacity: 0, rotateY: -15 }}
+              whileInView={{ y: 0, opacity: 1, rotateY: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              style={{ width: 'min(380px, 100%)', display: 'block', filter: 'drop-shadow(0 40px 80px rgba(0,0,0,0.6))', borderRadius: 4 }} 
+            />
+          </div>
+
+          {/* Texto e CTA */}
+          <div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(32px, 4vw, 48px)', color: '#fff', fontWeight: 900, marginBottom: 16, lineHeight: 1.2 }}>
+              O LIVRO QUE SEPARA<br />
+              <span style={{ color: '#FFB800' }}>ESSES DOIS HOMENS.</span>
+            </h2>
+            <p style={{ fontSize: 16, color: '#B8C8E0', lineHeight: 1.8, marginBottom: 32 }}>
+              Uma história real de dor, fé, luta e vitória.<br />
+              Não é sobre um final feliz. É sobre um recomeço real.<br />
+              É sobre levantar quando tudo diz para você ficar no chão.<br />
+              É sobre descobrir que você pode ser mais forte do que tudo que tentou te destruir.
+            </p>
+            
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 40 }}>
+              {[
+                'História real — Nada de fantasia. Tudo o que você vai ler aconteceu de verdade.',
+                'Transformação — Não é só sobre inspirar. É sobre te dar direção para mudar de vida.',
+                'Fé e propósito — Descubra como a fé pode te sustentar e te levar mais longe.',
+                'Para homens reais — Para homens que já se cansaram de sofrer em silêncio.'
+              ].map((item, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                  <div style={{ 
+                    width: 24, 
+                    height: 24, 
+                    borderRadius: '50%', 
+                    background: 'rgba(255,184,0,0.15)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    marginTop: 2
+                  }}>
+                    <Check size={14} color="#FFB800" />
+                  </div>
+                  <span style={{ fontSize: 14, color: '#B8C8E0', lineHeight: 1.6 }}>{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <AddToCartButton label="EU QUERO MINHA SUPERAÇÃO" />
+            <p style={{ fontSize: 12, color: '#8A9BBF', marginTop: 12, textAlign: 'center' }}>
+              Quero transformar a minha história
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════
+          4. OFERTA: Stack de Valor
+      ════════════════════════════════════════ */}
+      <section id="comprar" style={{ background: 'linear-gradient(180deg, #0D1B3E 0%, #060C18 100%)', padding: '100px 6vw' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 60 }}>
+            <span style={{ fontSize: 11, letterSpacing: 4, color: '#FFB800', fontWeight: 700, textTransform: 'uppercase', display: 'block', marginBottom: 16 }}>Escolha Sua Jornada</span>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(30px, 4vw, 52px)', color: '#fff', fontWeight: 900 }}>
+              Comece sua reconstrução hoje.
+            </h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 32, alignItems: 'stretch' }}>
+            
+            {/* Opção 1: eBook Digital */}
+            <div style={{ background: 'rgba(13,27,62,0.7)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '32px 24px', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ fontSize: 32, marginBottom: 16 }}>📱</div>
+              <h3 style={{ fontFamily: "'Playfair Display', serif", color: '#fff', fontSize: 22, fontWeight: 900, margin: '0 0 8px' }}>eBook Digital (PDF)</h3>
+              <p style={{ color: '#8A9BBF', fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>Leitura imediata no celular, tablet ou computador. Leve a história de Gilberto para qualquer lugar.</p>
+              <div style={{ marginBottom: 24 }}>
+                <span style={{ fontSize: 42, fontWeight: 900, color: '#00C4D4' }}>R$ 67</span>
+                <span style={{ color: '#8A9BBF', fontSize: 14, textDecoration: 'line-through', marginLeft: 8 }}>R$ 97</span>
+              </div>
+              {['Download imediato após o pagamento', 'Arquivo PDF de alta qualidade', 'Acesso vitalício', 'Sem custo de frete'].map((item, i) => (
+                <div key={i} style={{ color: '#B8C8E0', fontSize: 14, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Check size={16} color="#00C4D4" /> {item}
+                </div>
+              ))}
+              <button style={{ marginTop: 'auto', width: '100%', padding: '16px', borderRadius: 8, background: 'rgba(0,196,212,0.15)', border: '1px solid rgba(0,196,212,0.4)', color: '#00C4D4', fontSize: 15, fontWeight: 900, cursor: 'pointer' }}>
+                Comprar eBook Agora
+              </button>
+            </div>
+
+            {/* Opção 2: Livro Físico (Destaque) */}
+            <div style={{ position: 'relative', background: 'linear-gradient(180deg, rgba(255,184,0,0.15) 0%, rgba(13,27,62,0.95) 100%)', border: '2px solid #FFB800', borderRadius: 20, padding: '36px 28px', display: 'flex', flexDirection: 'column', boxShadow: '0 30px 80px rgba(255,184,0,0.15)' }}>
+              <div style={{ position: 'absolute', top: -16, left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg, #FFB800, #FF8A00)', color: '#0D1322', fontSize: 11, fontWeight: 900, padding: '8px 16px', borderRadius: 999, letterSpacing: 1, whiteSpace: 'nowrap' }}>
+                MAIS ESCOLHIDO
+              </div>
+              <div style={{ fontSize: 32, marginBottom: 16 }}>📦</div>
+              <h3 style={{ fontFamily: "'Playfair Display', serif", color: '#fff', fontSize: 24, fontWeight: 900, margin: '0 0 8px' }}>Livro Físico + eBook</h3>
+              <p style={{ color: '#B8C8E0', fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>Receba o livro impresso em casa com a experiência tátil da leitura, e ganhe o eBook para ler onde quiser.</p>
+              <div style={{ marginBottom: 24 }}>
+                <span style={{ fontSize: 48, fontWeight: 900, color: '#FFB800' }}>R$ 145</span>
+                <span style={{ color: '#8A9BBF', fontSize: 14 }}> + frete</span>
+              </div>
+              {['Livro físico impresso em alta qualidade', 'eBook PDF incluído de bônus', 'Enviado pelos Correios com rastreio', 'Embalagem protetora premium'].map((item, i) => (
+                <div key={i} style={{ color: '#EAF4FF', fontSize: 14, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Check size={16} color="#FFB800" /> {item}
+                </div>
+              ))}
+              <AddToCartButton label="Comprar Livro Físico Agora" />
+            </div>
+
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: 40, padding: '24px', background: 'rgba(255,255,255,0.03)', borderRadius: 12, border: '1px solid rgba(255,255,255,0.05)' }}>
+            <p style={{ fontSize: 13, color: '#8A9BBF', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              <Shield size={16} color="#FFB800" /> Pagamento 100% seguro processado pela Stripe
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          5. GARANTIA
+      ════════════════════════════════════════ */}
+      <section style={{ background: '#0A1628', padding: '80px 6vw' }}>
+        <div style={{ maxWidth: 800, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 24 }}>
+          <div style={{ width: 80, height: 80, background: 'rgba(255,184,0,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <RotateCcw size={36} color="#FFB800" />
+          </div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 32, color: '#fff', fontWeight: 900 }}>Garantia Incondicional de 14 Dias</h2>
+          <p style={{ fontSize: 16, color: '#B8C8E0', lineHeight: 1.7 }}>
+            Eu confio tanto no poder transformador desta história que assumo todo o risco. Se em 14 dias você sentir que o livro não agregou valor à sua vida, basta enviar um e-mail e devolvemos 100% do seu investimento. Sem perguntas, sem burocracia.
+          </p>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════
+          6. FAQ
+      ═══════════════════════════════════════ */}
+      <section style={{ background: '#0D1B3E', padding: '100px 6vw' }}>
+        <div style={{ maxWidth: 780, margin: '0 auto' }}>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, color: '#fff', textAlign: 'center', marginBottom: 48, fontWeight: 900 }}>
+            Perguntas Frequentes
+          </h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {faq.map((item, i) => (
+              <div key={i} style={{ background: 'rgba(13,27,62,0.5)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 8, overflow: 'hidden' }}>
+                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} style={{ width: '100%', padding: '20px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'none', border: 'none', color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer', textAlign: 'left' }}>
+                  {item.q}
+                  <span style={{ color: '#FFB800', fontSize: 24, transition: 'transform 0.3s', transform: openFaq === i ? 'rotate(45deg)' : 'none', flexShrink: 0 }}>+</span>
+                </button>
+                {openFaq === i && (
+                  <div style={{ padding: '0 24px 24px', fontSize: 14, color: '#8A9BBF', lineHeight: 1.7 }}>{item.a}</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER SIMPLES */}
+      <footer style={{ background: '#060C18', padding: '40px 6vw', borderTop: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }}>
+        <p style={{ fontSize: 13, color: '#4A5A7B', margin: 0 }}>© 2026 Gilberto de Souza · Todos os direitos reservados.</p>
+        <p style={{ fontSize: 12, color: '#4A5A7B', margin: '8px 0 0' }}>Editora Suprema · Hortolândia – SP – Brasil</p>
+      </footer>
+
+    </div>
+  )
+}

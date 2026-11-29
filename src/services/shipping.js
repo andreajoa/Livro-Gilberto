@@ -1,88 +1,65 @@
-// Origem: Santana de Parnaíba - SP (CEP 06500-000)
-// Peso estimado do livro: ~400g | Dimensões: 21x14x2cm
-
-const SHIPPING_TABLE = {
-  PAC: {
-    SP_CAPITAL:   12.00,
-    SP_INTERIOR:  15.00,
-    RJ_ES:        18.00,
-    MG:           17.00,
-    SUL:          19.00,
-    CENTRO_OESTE: 22.00,
-    NORDESTE:     26.00,
-    NORTE:        31.00,
-  },
-  SEDEX: {
-    SP_CAPITAL:   22.00,
-    SP_INTERIOR:  25.00,
-    RJ_ES:        30.00,
-    MG:           28.00,
-    SUL:          32.00,
-    CENTRO_OESTE: 35.00,
-    NORDESTE:     40.00,
-    NORTE:        48.00,
-  },
-}
-
-// CEPs que iniciam com estes prefixos = São Paulo Capital
-const SP_CAPITAL_PREFIXES = ['01','02','03','04','05','06','07','08']
-
-const PAC_DAYS = {
-  SP_CAPITAL: '3–5', SP_INTERIOR: '4–6',
-  RJ_ES: '5–7',     MG: '5–7',
-  SUL: '6–9',        CENTRO_OESTE: '7–10',
-  NORDESTE: '9–13', NORTE: '12–17'
-}
-
-const SEDEX_DAYS = {
-  SP_CAPITAL: '1–2', SP_INTERIOR: '2–3',
-  RJ_ES: '2–3',      MG: '2–3',
-  SUL: '2–3',         CENTRO_OESTE: '2–3',
-  NORDESTE: '3–4',  NORTE: '4–5'
-}
-
-export const getRegion = (uf, cep) => {
-  const clean = cep.replace(/\D/g, '')
-  if (uf === 'SP') {
-    const prefix = clean.substring(0, 2)
-    return SP_CAPITAL_PREFIXES.includes(prefix) ? 'SP_CAPITAL' : 'SP_INTERIOR'
+export async function fetchAddressByCEP(cep) {
+  const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`)
+  const data = await response.json()
+  
+  if (data.erro) {
+    throw new Error('CEP não encontrado')
   }
-  if (['RJ','ES'].includes(uf)) return 'RJ_ES'
-  if (uf === 'MG') return 'MG'
-  if (['RS','SC','PR'].includes(uf)) return 'SUL'
-  if (['GO','MT','MS','DF'].includes(uf)) return 'CENTRO_OESTE'
-  if (['TO','BA'].includes(uf)) return 'NORDESTE'
-  if (['AM','PA','RO','RR','AC','AP','RN','AL','SE','PI','MA','PE','PB','CE'].includes(uf)) return 'NORDESTE'
-  if (['AC','AM','RR','RO','PA','AP'].includes(uf)) return 'NORTE'
-  return 'NORDESTE' // fallback
+  
+  return {
+    cep: data.cep,
+    logradouro: data.logradouro,
+    bairro: data.bairro,
+    localidade: data.localidade,
+    uf: data.uf,
+    complemento: data.complemento
+  }
 }
 
-export const calculateShipping = (uf, cep) => {
-  const region = getRegion(uf, cep)
+export function calculateShipping(uf, cep) {
+  // Definir as taxas de frete por estado
+  const pacRates = {
+    SP: { price: 15.00, days: '3-6 dias úteis' },
+    RJ: { price: 18.00, days: '8-12 dias úteis' },
+    MG: { price: 18.00, days: '8-12 dias úteis' },
+    ES: { price: 18.00, days: '5-8 dias úteis' },
+    BA: { price: 20.00, days: '10-15 dias úteis' },
+    PR: { price: 18.00, days: '5-8 dias úteis' },
+    SC: { price: 18.00, days: '5-8 dias úteis' },
+    RS: { price: 18.00, days: '5-8 dias úteis' },
+    GO: { price: 18.00, days: '8-12 dias úteis' },
+    DF: { price: 18.00, days: '8-12 dias úteis' },
+    AM: { price: 25.00, days: '12-18 dias úteis' },
+    PA: { price: 25.00, days: '12-18 dias úteis' },
+    DEFAULT: { price: 20.00, days: '8-15 dias úteis' }
+  }
+  
+  const sedexRates = {
+    SP: { price: 35.00, days: '1-2 dias úteis' },
+    RJ: { price: 40.00, days: '2-4 dias úteis' },
+    MG: { price: 40.00, days: '2-4 dias úteis' },
+    ES: { price: 40.00, days: '2-3 dias úteis' },
+    BA: { price: 45.00, days: '3-5 dias úteis' },
+    PR: { price: 40.00, days: '2-3 dias úteis' },
+    SC: { price: 40.00, days: '2-3 dias úteis' },
+    RS: { price: 40.00, days: '2-3 dias úteis' },
+    GO: { price: 40.00, days: '2-4 dias úteis' },
+    DF: { price: 40.00, days: '2-4 dias úteis' },
+    AM: { price: 55.00, days: '4-6 dias úteis' },
+    PA: { price: 55.00, days: '4-6 dias úteis' },
+    DEFAULT: { price: 45.00, days: '3-5 dias úteis' }
+  }
+  
   return {
     PAC: {
+      ...pacRates[uf] || pacRates.DEFAULT,
       type: 'PAC',
-      name: 'PAC — Entrega Econômica',
-      price: SHIPPING_TABLE.PAC[region],
-      days: PAC_DAYS[region],
-      region
+      name: 'PAC — Entrega Econômica'
     },
     SEDEX: {
+      ...sedexRates[uf] || sedexRates.DEFAULT,
       type: 'SEDEX',
-      name: 'SEDEX — Entrega Expressa',
-      price: SHIPPING_TABLE.SEDEX[region],
-      days: SEDEX_DAYS[region],
-      region
+      name: 'SEDEX — Entrega Expressa'
     }
   }
-}
-
-// Consulta CEP via ViaCEP (gratuito, sem cadastro)
-export const fetchAddressByCEP = async (cep) => {
-  const clean = cep.replace(/\D/g, '')
-  if (clean.length !== 8) throw new Error('CEP inválido')
-  const res = await fetch(`https://viacep.com.br/ws/${clean}/json/`)
-  const data = await res.json()
-  if (data.erro) throw new Error('CEP não encontrado')
-  return data // { uf, localidade, logradouro, bairro, ... }
 }

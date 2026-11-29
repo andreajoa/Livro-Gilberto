@@ -204,6 +204,7 @@ function buildAdminOrder(token, lang) {
 export async function GET(request) {
   const { searchParams } = new URL(request.url)
   const token = searchParams.get('token')
+
   const paymentIntentId = searchParams.get('payment_intent') || searchParams.get('pi')
   const langFromUrl = normalizeLang(searchParams.get('lang'))
 

@@ -1,0 +1,265 @@
+==================================================
+AUDITORIA DOS TEMPLATES DE EMAIL
+Data: Thu Jul 23 18:08:31 -03 2026
+==================================================
+
+========== 1. IMAGENS DO LIVRO E DO GILBERTO ==========
+public/book-assets/gilberto-espanhol.jpg
+public/book-assets/gilberto-ingles.png
+public/book-front.jpg
+public/books/en/book-front.png
+public/books/es/book-front.jpg
+public/books/pt/book-front.jpg
+public/books/superacao/book-front-back.png
+public/books/superacao/book-front.png
+public/email-assets/book-pt.png
+public/email-assets/email2-book.png
+public/email-assets/email3-book.png
+public/email-assets/gilberto-perfil.jpeg
+public/images/capa livro gilberto.jpeg
+public/images/capa livro.png
+public/links-assets/book-en.png
+src/assets/author/gilberto-livro-apontando.png
+src/assets/author/gilberto-livro-pose.png
+src/assets/author/gilberto-perfil.jpeg
+src/assets/banners/banner-autor-cta.png
+src/assets/banners/banner-autor-wide.png
+src/assets/book-back.jpg
+src/assets/book-front.jpg
+src/assets/book/capa-livro-alt.jpeg
+src/assets/book/capa-livro-es.png
+src/assets/book/capa-livro.png
+src/assets/en/ebook-bg.jpeg
+src/assets/es/capa-espanhol.jpeg
+src/assets/gilberto.jpeg
+src/assets/lifestyle/livro-aberto-dark.png
+src/assets/lifestyle/livro-embalagem-kraft.png
+src/assets/lifestyle/livro-embrulhado-presente.png
+src/assets/lifestyle/livro-janela-cafe.png
+src/assets/lifestyle/livro-janela-cidade.png
+src/assets/lifestyle/livro-mao-segurando.png
+src/assets/lifestyle/livro-mesa-whiskey.png
+src/assets/lifestyle/livro-stack-marble.png
+src/components/FlyingBook.jsx
+src/views/OLivro.jsx
+
+========== 2. TODAS AS IMAGENS DE EMAIL ==========
+public/book-assets/gilberto-espanhol.jpg
+public/book-assets/gilberto-ingles.png
+public/book-front.jpg
+public/books/en/book-front.png
+public/books/es/book-front.jpg
+public/books/pt/book-front.jpg
+public/books/superacao/book-front-back.png
+public/books/superacao/book-front.png
+public/email-assets/book-pt.png
+public/email-assets/email1-hero.jpeg
+public/email-assets/email2-book.png
+public/email-assets/email2-hero.png
+public/email-assets/email3-book.png
+public/email-assets/email3-hero.png
+public/email-assets/gilberto-perfil.jpeg
+public/fathers-day/hero.jpg
+public/images/capa livro gilberto.jpeg
+public/images/capa livro.png
+public/links-assets/book-en.png
+public/links-assets/hero-desktop-pt.png
+public/links-assets/hero-desktop.png
+public/links-assets/hero-mobile-pt.png
+public/links-assets/hero-mobile.png
+
+========== 3. CONTEÚDO DE PUBLIC/EMAIL-ASSETS ==========
+public/email-assets/book-pt.png
+public/email-assets/email1-hero.jpeg
+public/email-assets/email2-book.png
+public/email-assets/email2-hero.png
+public/email-assets/email3-book.png
+public/email-assets/email3-hero.png
+public/email-assets/gilberto-perfil.jpeg
+
+========== 4. DIMENSÕES DAS IMAGENS ENCONTRADAS ==========
+public/book-assets/gilberto-espanhol.jpg | 1280x1280 | RGB
+public/book-assets/gilberto-ingles.png | 500x500 | RGBA
+public/book-front.jpg | 500x500 | RGBA
+public/books/en/book-front.png | 500x500 | RGBA
+public/books/es/book-front.jpg | 1280x1280 | RGB
+public/books/pt/book-front.jpg | 500x500 | RGBA
+public/books/superacao/book-front-back.png | 614x406 | RGBA
+public/books/superacao/book-front.png | 407x610 | RGBA
+public/email-assets/book-pt.png | 1280x1280 | RGB
+public/email-assets/email1-hero.jpeg | 1376x768 | RGB
+public/email-assets/email2-book.png | 1344x768 | RGB
+public/email-assets/email2-hero.png | 1024x1024 | RGB
+public/email-assets/email3-book.png | 1024x1024 | RGB
+public/email-assets/email3-hero.png | 1536x1024 | RGB
+public/email-assets/gilberto-perfil.jpeg | 832x1216 | RGB
+public/fathers-day/hero.jpg | 1376x768 | RGB
+public/images/capa livro gilberto.jpeg | 960x1280 | RGB
+public/images/capa livro.png | 500x500 | RGBA
+public/links-assets/book-en.png | 1280x1280 | RGB
+public/links-assets/hero-desktop-pt.png | 1536x1024 | RGB
+public/links-assets/hero-desktop.png | 1536x1024 | RGB
+public/links-assets/hero-mobile-pt.png | 1024x1536 | RGB
+public/links-assets/hero-mobile.png | 1024x1536 | RGB
+src/assets/author/gilberto-livro-apontando.png | 1344x768 | RGB
+src/assets/author/gilberto-livro-pose.png | 1344x768 | RGB
+src/assets/author/gilberto-perfil.jpeg | 832x1216 | RGB
+src/assets/banners/banner-autor-cta.png | 1024x1024 | RGB
+src/assets/banners/banner-autor-wide.png | 1024x1024 | RGB
+src/assets/book/capa-livro-alt.jpeg | 960x1280 | RGB
+src/assets/book/capa-livro-es.png | 1280x1280 | RGB
+src/assets/book/capa-livro.png | 1280x1280 | RGB
+src/assets/book-back.jpg | 960x1280 | RGB
+src/assets/book-front.jpg | 500x500 | RGBA
+src/assets/en/ebook-bg.jpeg | 1280x1280 | RGB
+src/assets/en/hero-bg.jpeg | 1408x768 | RGB
+src/assets/gilberto.jpeg | 832x1216 | RGB
+src/assets/lifestyle/livro-aberto-dark.png | 1344x768 | RGB
+src/assets/lifestyle/livro-embalagem-kraft.png | 1024x1024 | RGB
+src/assets/lifestyle/livro-embrulhado-presente.png | 1024x1024 | RGB
+src/assets/lifestyle/livro-janela-cafe.png | 1024x1024 | RGB
+src/assets/lifestyle/livro-janela-cidade.png | 1024x1024 | RGB
+src/assets/lifestyle/livro-mao-segurando.png | 1024x1024 | RGB
+src/assets/lifestyle/livro-mesa-whiskey.png | 1024x1024 | RGB
+src/assets/lifestyle/livro-stack-marble.png | 1024x1024 | RGB
+
+========== 5. FUNÇÕES DE TEMPLATE EXISTENTES ==========
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:215:export function getLeadEmailSubject({ language = 'pt', emailNumber = 1 }) {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:220:export function getLeadEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:457:export function getCustomerEmailSubject({ language = 'pt', emailNumber = 1 }) {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:461:export function getCustomerEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:604:export function getCheckoutEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:744:export function getManualEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+src/lib/email/leadEmailTemplates.js:215:export function getLeadEmailSubject({ language = 'pt', emailNumber = 1 }) {
+src/lib/email/leadEmailTemplates.js:220:export function getLeadEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+src/lib/email/leadEmailTemplates.js:503:export function getCustomerEmailSubject({ language = 'pt', emailNumber = 1 }) {
+src/lib/email/leadEmailTemplates.js:507:export function getCustomerEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+src/lib/email/leadEmailTemplates.js:650:export function getCheckoutEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+src/lib/email/leadEmailTemplates.js:790:export function getManualEmailHtml({ language = 'pt', name = '', emailNumber = 1, email = '' }) {
+
+========== 6. ARQUIVOS DE TEMPLATE ==========
+src/lib/email/leadEmailTemplates.js
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile
+src/lib/email/superacaoEmailTemplates.js
+
+========== 7. ASSUNTOS E TÓPICOS CADASTRADOS ==========
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:135:const LEAD_TOPICS = {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:190:  const lang = LEAD_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:191:  return LEAD_TOPICS[lang][emailNumber - 1] || LEAD_TOPICS[lang][0]
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:434:const CUSTOMER_TOPICS = {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:453:  const lang = CUSTOMER_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:454:  return CUSTOMER_TOPICS[lang][emailNumber - 1] || CUSTOMER_TOPICS[lang][0]
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:545:const CHECKOUT_TOPICS = {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:600:  const lang = CHECKOUT_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:601:  return CHECKOUT_TOPICS[lang][emailNumber - 1] || CHECKOUT_TOPICS[lang][0]
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:685:const MANUAL_TOPICS = {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:740:  const lang = MANUAL_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:741:  return MANUAL_TOPICS[lang][emailNumber - 1] || MANUAL_TOPICS[lang][0]
+src/lib/email/leadEmailTemplates.js:135:const LEAD_TOPICS = {
+src/lib/email/leadEmailTemplates.js:190:  const lang = LEAD_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js:191:  return LEAD_TOPICS[lang][emailNumber - 1] || LEAD_TOPICS[lang][0]
+src/lib/email/leadEmailTemplates.js:480:const CUSTOMER_TOPICS = {
+src/lib/email/leadEmailTemplates.js:499:  const lang = CUSTOMER_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js:500:  return CUSTOMER_TOPICS[lang][emailNumber - 1] || CUSTOMER_TOPICS[lang][0]
+src/lib/email/leadEmailTemplates.js:591:const CHECKOUT_TOPICS = {
+src/lib/email/leadEmailTemplates.js:646:  const lang = CHECKOUT_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js:647:  return CHECKOUT_TOPICS[lang][emailNumber - 1] || CHECKOUT_TOPICS[lang][0]
+src/lib/email/leadEmailTemplates.js:731:const MANUAL_TOPICS = {
+src/lib/email/leadEmailTemplates.js:786:  const lang = MANUAL_TOPICS[language] ? language : 'pt'
+src/lib/email/leadEmailTemplates.js:787:  return MANUAL_TOPICS[lang][emailNumber - 1] || MANUAL_TOPICS[lang][0]
+app/api/crm/enqueue-lead-sequence/route.js:9:    subjects: [
+app/api/crm/enqueue-lead-sequence/route.js:29:    subjects: [
+app/api/crm/enqueue-lead-sequence/route.js:49:    subjects: [
+app/api/crm/enqueue-checkout-sequence/route.js:9:    subjects: [
+app/api/crm/enqueue-checkout-sequence/route.js:29:    subjects: [
+app/api/crm/enqueue-checkout-sequence/route.js:49:    subjects: [
+
+========== 8. REFERÊNCIAS A IMAGENS NOS TEMPLATES ==========
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:5:function asset(path) {
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:43:        hero: '/email-assets/email1-hero.jpeg',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:44:        book: '/email-assets/book-pt.png',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:45:        author: '/email-assets/gilberto-perfil.jpeg',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:64:        hero: '/email-assets/email2-hero.png',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:65:        book: '/email-assets/email2-book.png',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:66:        author: '/email-assets/gilberto-perfil.jpeg',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:84:        hero: '/email-assets/email3-hero.png',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:85:        book: '/email-assets/email3-book.png',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:86:        author: '/email-assets/gilberto-perfil.jpeg',
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:290:            <td background="${asset(item.hero)}" style="background-image:url('${asset(item.hero)}');background-size:cover;background-position:center;padding:92px 40px 86px;" class="hero">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:360:                    <img src="${asset(item.book)}" alt="${item.bookTitle}" width="250" style="width:100%;max-width:250px;display:block;border:0;border-radius:8px;">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:385:                    <img src="${asset(item.author)}" alt="Gilberto de Souza" width="82" height="82" style="width:82px;height:82px;border-radius:50%;border:2px solid ${COLORS.cyan};object-fit:cover;display:block;">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:500:            <td background="${asset('/email-assets/email3-hero.png')}" style="background-image:url('${asset('/email-assets/email3-hero.png')}');background-size:cover;background-position:center;padding:86px 42px;" class="hero">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:515:                    <img src="${asset('/email-assets/book-pt.png')}" width="210" style="width:100%;max-width:210px;border-radius:8px;display:block;">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:643:            <td background="${asset(item.hero)}" style="background-image:url('${asset(item.hero)}');background-size:cover;background-position:center;padding:86px 42px;" class="hero">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:656:                    <img src="${asset(item.book)}" width="210" style="width:100%;max-width:210px;border-radius:8px;display:block;">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:783:            <td background="${asset(item.hero)}" style="background-image:url('${asset(item.hero)}');background-size:cover;background-position:center;padding:86px 42px;" class="hero">
+src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile:796:                    <img src="${asset(item.book)}" width="210" style="width:100%;max-width:210px;border-radius:8px;display:block;">
+src/lib/email/leadEmailTemplates.js:5:function asset(path) {
+src/lib/email/leadEmailTemplates.js:43:        hero: '/email-assets/email1-hero.jpeg',
+src/lib/email/leadEmailTemplates.js:44:        book: '/email-assets/book-pt.png',
+src/lib/email/leadEmailTemplates.js:45:        author: '/email-assets/gilberto-perfil.jpeg',
+src/lib/email/leadEmailTemplates.js:64:        hero: '/email-assets/email2-hero.png',
+src/lib/email/leadEmailTemplates.js:65:        book: '/email-assets/email2-book.png',
+src/lib/email/leadEmailTemplates.js:66:        author: '/email-assets/gilberto-perfil.jpeg',
+src/lib/email/leadEmailTemplates.js:84:        hero: '/email-assets/email3-hero.png',
+src/lib/email/leadEmailTemplates.js:85:        book: '/email-assets/email3-book.png',
+src/lib/email/leadEmailTemplates.js:86:        author: '/email-assets/gilberto-perfil.jpeg',
+src/lib/email/leadEmailTemplates.js:336:            <td background="${asset(item.hero)}" style="background-image:url('${asset(item.hero)}');background-size:cover;background-position:center;padding:92px 40px 86px;" class="hero">
+src/lib/email/leadEmailTemplates.js:406:                    <img src="${asset(item.book)}" alt="${item.bookTitle}" width="250" style="width:100%;max-width:250px;display:block;border:0;border-radius:8px;">
+src/lib/email/leadEmailTemplates.js:431:                    <img src="${asset(item.author)}" alt="Gilberto de Souza" width="82" height="82" style="width:82px;height:82px;border-radius:50%;border:2px solid ${COLORS.cyan};object-fit:cover;display:block;">
+src/lib/email/leadEmailTemplates.js:546:            <td background="${asset('/email-assets/email3-hero.png')}" style="background-image:url('${asset('/email-assets/email3-hero.png')}');background-size:cover;background-position:center;padding:86px 42px;" class="hero">
+src/lib/email/leadEmailTemplates.js:561:                    <img src="${asset('/email-assets/book-pt.png')}" width="210" style="width:100%;max-width:210px;border-radius:8px;display:block;">
+src/lib/email/leadEmailTemplates.js:689:            <td background="${asset(item.hero)}" style="background-image:url('${asset(item.hero)}');background-size:cover;background-position:center;padding:86px 42px;" class="hero">
+src/lib/email/leadEmailTemplates.js:702:                    <img src="${asset(item.book)}" width="210" style="width:100%;max-width:210px;border-radius:8px;display:block;">
+src/lib/email/leadEmailTemplates.js:829:            <td background="${asset(item.hero)}" style="background-image:url('${asset(item.hero)}');background-size:cover;background-position:center;padding:86px 42px;" class="hero">
+src/lib/email/leadEmailTemplates.js:842:                    <img src="${asset(item.book)}" width="210" style="width:100%;max-width:210px;border-radius:8px;display:block;">
+
+========== 9. QUANTIDADE DE TÓPICOS POR IDIOMA ==========
+
+LEAD_TOPICS:
+  pt: 15 itens
+  en: 15 itens
+  es: 15 itens
+
+CUSTOMER_TOPICS:
+  pt: 3 itens
+  en: 3 itens
+  es: 3 itens
+
+CHECKOUT_TOPICS:
+  pt: 15 itens
+  en: 15 itens
+  es: 15 itens
+
+MANUAL_TOPICS:
+  pt: 15 itens
+  en: 15 itens
+  es: 15 itens
+RELATIONSHIP_TOPICS: não encontrado
+
+========== 10. STATUS DO GIT ==========
+ M src/components/ShippingCalculator.jsx
+ M src/services/shipping.js
+?? HomeSuperacao_dump.txt
+?? app/api/cron/send-emails/route.js.before-unsubscribe-mobile
+?? app/api/test/send-lead-email/route.js.backup
+?? app/superacao/
+?? auditoria_templates_emails.txt
+?? historico_envios.csv
+?? public/books/superacao/
+?? public/images/before-after/antes.jpeg
+?? public/images/before-after/antes2.png
+?? public/images/before-after/depois2.png
+?? public/images/superacao/
+?? smart-send.js
+?? src/components/BeforeAfterSlider.jsx
+?? src/components/CheckoutSupracao.jsx
+?? src/components/FooterSuperacao.jsx
+?? src/components/HeroVideo.jsx
+?? src/components/ShippingDataModal.jsx
+?? src/context/CartContext.js
+?? src/lib/email/leadEmailTemplates.js.before-unsubscribe-mobile
+?? src/lib/email/superacaoEmailTemplates.js
+?? src/lib/superacao-config.js
+?? src/styles/
+?? src/views/HomeSuperacao.jsx

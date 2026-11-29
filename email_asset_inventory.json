@@ -1,0 +1,98 @@
+{
+  "root": "/Users/andrealmeida/Downloads/Organizados/Clientes/Gilberto-de-Souza/Livro-Gilberto-main",
+  "totals": {
+    "all_image_files_found": 112,
+    "author_candidates": 13,
+    "book_candidates": 38,
+    "existing_email_assets": 26
+  },
+  "author_candidates": [
+    "src/assets/author/gilberto-perfil.jpeg",
+    "src/assets/author/gilberto-livro-apontando.png",
+    "src/assets/author/gilberto-livro-pose.png",
+    "public/email-assets/gilberto-perfil.jpeg",
+    "public/email-assets/sequence/gilberto-perfil.jpeg",
+    "public/book-assets/gilberto-espanhol.jpg",
+    "public/book-assets/gilberto-ingles.png",
+    "public/images/capa livro gilberto.jpeg",
+    "src/assets/gilberto.jpeg",
+    "public/author.jpg",
+    "public/links-assets/author-en.png",
+    "src/assets/author.jpg",
+    "src/assets/en/author.png"
+  ],
+  "book_candidates_by_language": {
+    "pt": [
+      "public/books/pt/book-front.jpg",
+      "public/email-assets/book-pt.png",
+      "public/email-assets/sequence/book-pt.jpg"
+    ],
+    "en": [
+      "src/assets/en/ebook-bg.jpeg",
+      "public/books/en/book-front.png",
+      "public/email-assets/sequence/book-en.png",
+      "public/links-assets/book-en.png"
+    ],
+    "es": [
+      "src/assets/book/capa-livro-es.png",
+      "public/books/es/book-front.jpg",
+      "public/email-assets/sequence/book-es.jpg",
+      "src/assets/es/capa-espanhol.jpeg"
+    ],
+    "unknown": [
+      "public/images/capa livro gilberto.jpeg",
+      "public/images/capa livro.png",
+      "src/assets/book/capa-livro-alt.jpeg",
+      "src/assets/book/capa-livro.png",
+      "public/book-assets/gilberto-espanhol.jpg",
+      "public/book-assets/gilberto-ingles.png",
+      "src/assets/author/gilberto-livro-apontando.png",
+      "src/assets/author/gilberto-livro-pose.png",
+      "public/book-front.jpg",
+      "public/books/superacao/book-front-back.png",
+      "public/books/superacao/book-front.png",
+      "public/email-assets/email2-book.png",
+      "public/email-assets/email3-book.png",
+      "src/assets/book-back.jpg",
+      "src/assets/book-front.jpg"
+    ]
+  },
+  "existing_email_assets": [
+    "public/email-assets/book-pt.png",
+    "public/email-assets/email1-hero.jpeg",
+    "public/email-assets/email2-book.png",
+    "public/email-assets/email2-hero.png",
+    "public/email-assets/email3-book.png",
+    "public/email-assets/email3-hero.png",
+    "public/email-assets/gilberto-perfil.jpeg",
+    "public/email-assets/sequence/book-en.png",
+    "public/email-assets/sequence/book-es.jpg",
+    "public/email-assets/sequence/book-pt.jpg",
+    "public/email-assets/sequence/gilberto-perfil.jpeg",
+    "public/email-assets/sequence/hero-01.jpeg",
+    "public/email-assets/sequence/hero-02.png",
+    "public/email-assets/sequence/hero-03.png",
+    "public/email-assets/sequence/hero-04.png",
+    "public/email-assets/sequence/hero-05.png",
+    "public/email-assets/sequence/hero-06.png",
+    "public/email-assets/sequence/hero-07.png",
+    "public/email-assets/sequence/hero-08.png",
+    "public/email-assets/sequence/hero-09.png",
+    "public/email-assets/sequence/hero-10.png",
+    "public/email-assets/sequence/hero-11.png",
+    "public/email-assets/sequence/hero-12.png",
+    "public/email-assets/sequence/hero-13.png",
+    "public/email-assets/sequence/hero-14.png",
+    "public/email-assets/sequence/hero-15.png"
+  ],
+  "recommended_needed_banners": [
+    "lead-story-banner",
+    "lead-transformation-banner",
+    "manual-rebuild-banner",
+    "manual-clarity-banner",
+    "checkout-access-banner",
+    "checkout-urgency-banner",
+    "customer-access-banner",
+    "customer-follow-banner"
+  ]
+}
