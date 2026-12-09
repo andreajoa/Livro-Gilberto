@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import AmbientEmbers3D from './AmbientEmbers3D'
+import AudiobookSamplePlayer from './AudiobookSamplePlayer'
 import { ChapterPreviewModal, EnBuyButton } from './EnInteractiveUI'
 import { BOOK_EN } from '@/src/lib/enBookData'
 import styles from './HomeEN.module.css'
@@ -261,17 +262,7 @@ export default function HeroBookStage3D() {
               aria-hidden="true"
             />
 
-            <div className={styles.bookStageBar}>
-              <span className={styles.bookStageMeta}>PDF eBook + Full MP3 Audio</span>
-              <button
-                type="button"
-                className={styles.lookInsideBtn}
-                onClick={() => setPreviewOpen(true)}
-              >
-                <BookOpen size={13} strokeWidth={1.75} />
-                <span>Read Ch. 1</span>
-              </button>
-            </div>
+            <AudiobookSamplePlayer onOpenChapter={() => setPreviewOpen(true)} />
           </motion.div>
         </div>
       </section>

@@ -1,15 +1,17 @@
 export default function robots() {
+  const allow = ['/', '/api/audiobook-sample']
+  const disallow = ['/acesso/', '/api/', '/dashboard']
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'GPTBot', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'OAI-SearchBot', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'ChatGPT-User', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'PerplexityBot', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'ClaudeBot', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'Claude-Web', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'Google-Extended', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
-      { userAgent: 'Applebot-Extended', allow: '/', disallow: ['/acesso/', '/api/', '/dashboard'] },
+      { userAgent: '*', allow, disallow },
+      { userAgent: 'GPTBot', allow, disallow },
+      { userAgent: 'OAI-SearchBot', allow, disallow },
+      { userAgent: 'ChatGPT-User', allow, disallow },
+      { userAgent: 'PerplexityBot', allow, disallow },
+      { userAgent: 'ClaudeBot', allow, disallow },
+      { userAgent: 'Claude-Web', allow, disallow },
+      { userAgent: 'Google-Extended', allow, disallow },
+      { userAgent: 'Applebot-Extended', allow, disallow },
     ],
     sitemap: 'https://www.gilberto-souza.com/sitemap.xml',
   }

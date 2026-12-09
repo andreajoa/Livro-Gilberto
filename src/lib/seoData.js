@@ -143,6 +143,14 @@ export const jsonLdEn = {
           "inLanguage": "en",
           "abridged": false,
           "url": "https://www.gilberto-souza.com/en",
+          "associatedMedia": {
+            "@type": "AudioObject",
+            "name": "Chapter 1 Audiobook Sample — How to Overcome the Pain of Being Replaced by Someone Else",
+            "contentUrl": "https://www.gilberto-souza.com/api/audiobook-sample?lang=en",
+            "encodingFormat": "audio/wav",
+            "duration": "PT50S",
+            "inLanguage": "en"
+          },
           "offers": {
             "@type": "Offer",
             "price": BOOK_EN.priceUsd,
