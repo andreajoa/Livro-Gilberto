@@ -70,7 +70,7 @@ export const guidesEn = [
       {
         h: 'When to get help right away',
         p: [
-          'If you are having thoughts of hurting yourself or someone else, stop reading and get help now. In the United States, call or text 988 (Suicide & Crisis Lifeline). In the UK and Ireland, call Samaritans at 116 123. Elsewhere, call your local emergency number. A counselor or therapist who works with men after infidelity can also make a real difference.',
+          'If you are having thoughts of hurting yourself or someone else, stop reading and get help now. In the United States or Canada, call or text 988 (Suicide & Crisis Lifeline). In the UK and Ireland, call Samaritans at 116 123. In Australia, call Lifeline at 13 11 14. In New Zealand, call or text 1737. Elsewhere, call your local emergency number. A counselor or therapist who works with men after infidelity can also make a real difference.',
         ],
       },
     ],
@@ -138,7 +138,7 @@ export const guidesEn = [
       {
         h: 'If it’s too heavy to carry alone',
         p: [
-          'If you are thinking about hurting yourself, call or text 988 in the US, call Samaritans at 116 123 in the UK and Ireland, or your local emergency number. A counselor, a pastor or a men’s group can help you carry what is too heavy right now.',
+          'If you are thinking about hurting yourself, call or text 988 in the US or Canada, call Samaritans at 116 123 in the UK and Ireland, Lifeline at 13 11 14 in Australia, call or text 1737 in New Zealand, or call your local emergency number. A counselor, a pastor or a men’s group can help you carry what is too heavy right now.',
         ],
       },
     ],
@@ -198,7 +198,7 @@ export const guidesEn = [
       {
         h: 'When it doesn’t ease',
         p: [
-          'If the images are constant, you can’t sleep or work, or you feel hopeless, talk to a doctor or counselor. Intrusive thoughts after betrayal can be treated, and asking for help is a strong move, not a weak one. If you have thoughts of harming yourself, call or text 988 (US), Samaritans 116 123 (UK and Ireland) or your local emergency number.',
+          'If the images are constant, you can’t sleep or work, or you feel hopeless, talk to a doctor or counselor. Intrusive thoughts after betrayal can be treated, and asking for help is a strong move, not a weak one. If you have thoughts of harming yourself, call or text 988 (US & Canada), Samaritans 116 123 (UK and Ireland), Lifeline 13 11 14 (Australia), call or text 1737 (New Zealand), or call your local emergency number.',
         ],
       },
     ],
@@ -257,7 +257,7 @@ export const guidesEn = [
       {
         h: 'When anger becomes dangerous',
         p: [
-          'If you are having thoughts of hurting her, him, yourself or anyone else, step away from the situation and get help now: call or text 988 (US), Samaritans 116 123 (UK and Ireland) or your local emergency number. A counselor can help you handle anger that feels out of control.',
+          'If you are having thoughts of hurting her, him, yourself or anyone else, step away from the situation and get help now: call or text 988 (US & Canada), Samaritans 116 123 (UK and Ireland), Lifeline 13 11 14 (Australia), call or text 1737 (New Zealand), or call your local emergency number. A counselor can help you handle anger that feels out of control.',
         ],
       },
     ],

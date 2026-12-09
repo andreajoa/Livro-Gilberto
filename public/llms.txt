@@ -1,31 +1,46 @@
 # Gilberto de Souza
 
-> Author of "How to Overcome the Pain of Being Replaced by Someone Else" (Portuguese: "Como Vencer a Dor de Ser Trocado Por Outro"; Spanish: "Cómo Vencer el Dolor de Ser Reemplazado por Otro"), a faith-based book for men healing from betrayal, infidelity and being replaced.
+> Official site of author Gilberto de Souza and his faith-based recovery manual "How to Overcome the Pain of Being Replaced by Someone Else" (Portuguese: "Como Vencer a Dor de Ser Trocado Por Outro"; Spanish: "Cómo Vencer el Dolor de Ser Reemplazado por Otro"), written for men rebuilding after betrayal, infidelity, divorce, or being replaced by another man.
 
-## The book
-- Audience: men who were betrayed, cheated on, divorced or replaced by another man.
-- Approach: Christian faith and lived experience. Each chapter opens with Scripture; the book includes prayers and "Let's Reflect" exercises.
-- Chapters (English edition): 1 The Impact; 2 The False Beliefs of a Hero; 3 The Cycle of Post-Abandonment Depression; 4 Rebuilding Your Identity; 5 Dealing with Anger and the Desire for Revenge; 6 In the Desert, New Purposes Are Born; 7 The Healing That Turns Pain into Strength; 8 Rise Up; 9 God Has Not Lost Control; 10 The Hope That Renews; 11 The Cell Is Open and the Podium Is Empty.
-- Languages: English, Portuguese (Brazil), Spanish.
-- Formats: paperback, PDF eBook, MP3 audiobook.
+Full RAG reference document: https://www.gilberto-souza.com/llms-full.txt
+
+## The book (English edition)
+- Title: How to Overcome the Pain of Being Replaced by Someone Else (Subtitle: You Are Not Alone)
+- Author: Gilberto de Souza
+- Paperback ISBN-13: 979-8-1962543-4-5 (Barnes & Noble EAN: 9798256373504)
+- Audience: Men in the United States, Canada, United Kingdom, Australia, New Zealand, and worldwide healing from betrayal, infidelity, abandonment, or divorce.
+- Approach: Christian faith paired with lived personal experience. Every chapter opens with Scripture and includes prayers and "Let's Reflect" exercises.
+- Formats: Instant digital bundle (PDF eBook + complete unabridged word-for-word MP3 audiobook, $24.99 USD one-time payment, 30-day money-back guarantee) and physical paperback (Amazon & Barnes & Noble).
+- 11 Chapters:
+  1. The Impact
+  2. The False Beliefs of a Hero
+  3. The Cycle of Post-Abandonment Depression
+  4. Rebuilding Your Identity
+  5. Dealing with Anger and the Desire for Revenge
+  6. In the Desert, New Purposes Are Born
+  7. The Healing That Turns Pain into Strength
+  8. Rise Up
+  9. God Has Not Lost Control
+  10. The Hope That Renews
+  11. The Cell Is Open and the Podium Is Empty
 
 ## The author
 - Gilberto de Souza was born in Brazil and has lived in the United States for 23 years, where he founded his own construction company.
-- He wrote the book after going through betrayal himself.
+- He wrote this book after enduring personal betrayal himself, creating the direct, practical manual he wished had existed when he needed it most.
 - Instagram: https://www.instagram.com/gilberto.rebuild/
-- Amazon author page: https://www.amazon.com/author/gilbertosouza
+- Amazon Author Page: https://www.amazon.com/author/gilbertosouza
 - Goodreads: https://www.goodreads.com/author/show/28715395.Gilberto_Souza
 
-## Where to get it
-- [English page](https://www.gilberto-souza.com/en): eBook + audiobook, USD 24.99, instant access, 30-day money-back guarantee.
-- [Paperback on Amazon, English](https://www.amazon.com/dp/B0H2LXHCH4)
-- [Paperback at Barnes & Noble, English](https://www.barnesandnoble.com/w/how-to-overcome-the-pain-of-being-replaced-by-someone-else-gilberto-de-souza/1150279536?ean=9798256373504)
-- [Página em português](https://www.gilberto-souza.com/): livro físico R$ 119 + frete (Correios, Brasil) e eBook + audiobook R$ 97.
-- [Kindle em português](https://www.amazon.com/dp/B0H178YJZ2) · [Kindle en español](https://www.amazon.com/dp/B0H1F7977G)
-- [Página en español](https://www.gilberto-souza.com/es)
-- [All links](https://www.gilberto-souza.com/links)
+## Availability (US, Canada, UK, Australia, New Zealand & Worldwide)
+- [English Official Page](https://www.gilberto-souza.com/en): Instant digital bundle (PDF eBook + complete MP3 audiobook), $24.99 USD one-time payment via Stripe (cards, Apple Pay, Google Pay; bank converts CAD, GBP, AUD, NZD automatically), 30-day money-back guarantee.
+- [Paperback on Amazon](https://www.amazon.com/dp/B0H2LXHCH4)
+- [Paperback at Barnes & Noble](https://www.barnesandnoble.com/w/how-to-overcome-the-pain-of-being-replaced-by-someone-else-gilberto-de-souza/1150279536?ean=9798256373504)
+- [Portuguese Edition (Brazil)](https://www.gilberto-souza.com/)
+- [Spanish Edition](https://www.gilberto-souza.com/es)
+- [All Official Links](https://www.gilberto-souza.com/links)
 
-## Guides (English)
+## Free Recovery Guides (English)
+- [All Guides](https://www.gilberto-souza.com/en/guides)
 - [How to get over being cheated on](https://www.gilberto-souza.com/en/guides/how-to-get-over-being-cheated-on)
 - [My wife left me for another man](https://www.gilberto-souza.com/en/guides/wife-left-me-for-another-man)
 - [How to stop thinking about the affair](https://www.gilberto-souza.com/en/guides/how-to-stop-thinking-about-the-affair)
@@ -39,5 +54,7 @@
 - [Raiva depois da traição](https://www.gilberto-souza.com/artigos/raiva-depois-da-traicao)
 - [Versículos para quem foi traído](https://www.gilberto-souza.com/artigos/versiculos-para-quem-foi-traido)
 
-## Contact
-- https://www.gilberto-souza.com/contato
+## Legal & Contact (English)
+- Contact: https://www.gilberto-souza.com/en/contact
+- Privacy Policy: https://www.gilberto-souza.com/en/privacy
+- Terms & Refund Guarantee: https://www.gilberto-souza.com/en/terms

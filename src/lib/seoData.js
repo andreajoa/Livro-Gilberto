@@ -1,4 +1,6 @@
 // Dados estruturados (schema.org) das páginas do livro. Fatos conferidos com o miolo do livro e as páginas.
+import { FAQ_EN, BOOK_EN } from './enBookData'
+
 export const SITE = "https://www.gilberto-souza.com"
 export const chaptersEn = [
   "The Impact",
@@ -13,32 +15,20 @@ export const chaptersEn = [
   "The Hope That Renews",
   "The Cell Is Open and the Podium Is Empty"
 ]
-export const faqEn = [
-  {
-    "q": "What format is the book in?",
-    "a": "You get an instant download: a PDF eBook you can read on any device, plus an MP3 audiobook you can listen to anywhere — in the car, at the gym, or late at night when your mind won't stop."
-  },
-  {
-    "q": "How do I receive my purchase?",
-    "a": "Immediately after payment, you'll receive an email with your download links. No waiting, no shipping — it's yours in under 60 seconds."
-  },
-  {
-    "q": "Is this a Christian book?",
-    "a": "Yes. Gilberto writes from his Christian faith. Each chapter opens with Scripture and the book includes prayers and reflection exercises. You do not need to be a churchgoer to read it, but faith is at the center of how he rebuilt."
-  },
-  {
-    "q": "Is this book only for men who were cheated on?",
-    "a": "No. This book is for any man who gave everything to a relationship and was left feeling like it wasn't enough — whether through betrayal, breakup, or being replaced."
-  },
-  {
-    "q": "What if it doesn't help me?",
-    "a": "You're covered by a 30-day money-back guarantee. No questions asked. If you don't feel this book moved the needle for you, email us and we'll refund you in full."
-  },
-  {
-    "q": "Is the audiobook the full book or just a summary?",
-    "a": "It's the complete book, word for word, read in a calm and direct voice designed for men going through exactly what you're going through."
-  }
-]
+export const faqEn = FAQ_EN
+
+const EN_REGIONS = ["US", "CA", "GB", "AU", "NZ"]
+
+const EN_MERCHANT_RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  "applicableCountry": EN_REGIONS,
+  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+  "merchantReturnDays": 30,
+  "returnMethod": "https://schema.org/ReturnByMail",
+  "returnFees": "https://schema.org/FreeReturn",
+  "description": "30-day no-questions-asked full money-back guarantee on the digital eBook and audiobook bundle."
+}
+
 export const jsonLdEn = {
   "@context": "https://schema.org",
   "@graph": [
@@ -46,14 +36,22 @@ export const jsonLdEn = {
       "@type": "Person",
       "@id": "https://www.gilberto-souza.com/#gilberto",
       "name": "Gilberto de Souza",
-      "url": "https://www.gilberto-souza.com/sobre",
-      "image": "https://www.gilberto-souza.com/book-assets/gilberto-ingles.png",
-      "jobTitle": "Author",
+      "url": "https://www.gilberto-souza.com/en#author",
+      "image": "https://www.gilberto-souza.com/images/en/gilberto-author.webp",
+      "jobTitle": "Author & Entrepreneur",
+      "description": "Gilberto de Souza was born in Brazil and has lived in the United States for 23 years, where he founded his own construction company. After experiencing deep personal betrayal, he wrote How to Overcome the Pain of Being Replaced by Someone Else to help betrayed men rebuild with clarity and Christian faith.",
       "nationality": "Brazilian",
       "homeLocation": {
         "@type": "Country",
         "name": "United States"
       },
+      "knowsLanguage": ["en", "pt-BR", "es"],
+      "knowsAbout": [
+        "infidelity recovery for men",
+        "healing after betrayal",
+        "Christian faith after divorce",
+        "rebuilding masculine identity"
+      ],
       "sameAs": [
         "https://www.instagram.com/gilberto.rebuild/",
         "https://www.amazon.com/author/gilbertosouza",
@@ -61,112 +59,133 @@ export const jsonLdEn = {
       ]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://www.gilberto-souza.com/#site",
+      "url": "https://www.gilberto-souza.com",
+      "name": "Gilberto de Souza",
+      "inLanguage": ["en", "en-US", "en-CA", "en-GB", "en-AU", "en-NZ", "pt-BR", "es"]
+    },
+    {
       "@type": "Book",
       "@id": "https://www.gilberto-souza.com/en#book",
-      "name": "How to Overcome the Pain of Being Replaced by Someone Else",
-      "alternateName": "You Are Not Alone",
+      "name": BOOK_EN.title,
+      "alternateName": BOOK_EN.subtitle,
       "author": {
+        "@id": "https://www.gilberto-souza.com/#gilberto"
+      },
+      "publisher": {
         "@id": "https://www.gilberto-souza.com/#gilberto"
       },
       "inLanguage": "en",
       "url": "https://www.gilberto-souza.com/en",
-      "image": "https://www.gilberto-souza.com/books/en/book-front.png",
-      "description": "A faith-based book for men healing from betrayal, infidelity and being replaced. Eleven chapters with Scripture, prayer and reflection exercises to stop the spiral, rebuild identity and find hope again.",
+      "image": [
+        "https://www.gilberto-souza.com/images/en/book-studio.webp",
+        "https://www.gilberto-souza.com/books/en/book-front.png"
+      ],
+      "description": "A faith-based recovery manual for men healing from betrayal, infidelity, divorce, and being replaced. Eleven chapters with Scripture, prayer, and Let's Reflect exercises, available as an instant PDF eBook + complete word-for-word MP3 audiobook worldwide (US, Canada, UK, Australia, New Zealand) and in paperback on Amazon and Barnes & Noble.",
       "genre": [
-        "Christian living",
-        "Self-help",
+        "Christian Living",
+        "Self-Help",
+        "Men's Recovery",
         "Relationships"
       ],
       "audience": {
         "@type": "PeopleAudience",
-        "suggestedGender": "male"
+        "suggestedGender": "male",
+        "geographicArea": EN_REGIONS.map((code) => ({ "@type": "Country", "name": code }))
       },
       "about": [
-        "betrayal",
+        "betrayal recovery for men",
         "infidelity recovery",
-        "divorce",
-        "men’s mental health",
+        "wife left for another man",
+        "divorce recovery",
+        "men's mental and emotional resilience",
         "Christian faith"
       ],
+      "hasPart": chaptersEn.map((name, idx) => ({
+        "@type": "Chapter",
+        "position": idx + 1,
+        "name": `Chapter ${idx + 1}: ${name}`,
+        "inLanguage": "en"
+      })),
       "workExample": [
         {
           "@type": "Book",
+          "name": `${BOOK_EN.title} (Paperback)`,
           "bookFormat": "https://schema.org/Paperback",
           "inLanguage": "en",
-          "isbn": "9798196254345",
-          "url": "https://www.amazon.com/dp/B0H2LXHCH4",
-          "sameAs": [
-            "https://www.barnesandnoble.com/w/how-to-overcome-the-pain-of-being-replaced-by-someone-else-gilberto-de-souza/1150279536?ean=9798256373504"
-          ]
+          "isbn": BOOK_EN.isbnRaw,
+          "url": BOOK_EN.amazonUrl,
+          "sameAs": [BOOK_EN.barnesUrl]
         },
         {
           "@type": "Book",
+          "name": `${BOOK_EN.title} (PDF eBook + Full MP3 Audiobook Bundle)`,
           "bookFormat": "https://schema.org/EBook",
           "inLanguage": "en",
           "url": "https://www.gilberto-souza.com/en",
           "offers": {
             "@type": "Offer",
-            "price": "24.99",
+            "price": BOOK_EN.priceUsd,
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://www.gilberto-souza.com/checkout-digital?lang=en",
-            "description": "PDF eBook plus MP3 audiobook, instant access"
+            "eligibleRegion": EN_REGIONS,
+            "areaServed": EN_REGIONS,
+            "hasMerchantReturnPolicy": EN_MERCHANT_RETURN_POLICY,
+            "description": "Instant digital download: complete PDF eBook plus complete word-for-word MP3 audiobook. One-time payment, 30-day money-back guarantee. Delivered worldwide including US, Canada, UK, Australia, and New Zealand."
+          }
+        },
+        {
+          "@type": "Audiobook",
+          "name": `${BOOK_EN.title} (Full MP3 Audiobook)`,
+          "bookFormat": "https://schema.org/AudiobookFormat",
+          "inLanguage": "en",
+          "abridged": false,
+          "url": "https://www.gilberto-souza.com/en",
+          "offers": {
+            "@type": "Offer",
+            "price": BOOK_EN.priceUsd,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.gilberto-souza.com/checkout-digital?lang=en",
+            "eligibleRegion": EN_REGIONS,
+            "hasMerchantReturnPolicy": EN_MERCHANT_RETURN_POLICY,
+            "description": "Included with the complete PDF eBook in the $24.99 USD digital bundle."
           }
         }
       ]
     },
     {
       "@type": "FAQPage",
+      "@id": "https://www.gilberto-souza.com/en#faq",
       "inLanguage": "en",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What format is the book in?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You get an instant download: a PDF eBook you can read on any device, plus an MP3 audiobook you can listen to anywhere — in the car, at the gym, or late at night when your mind won't stop."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I receive my purchase?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Immediately after payment, you'll receive an email with your download links. No waiting, no shipping — it's yours in under 60 seconds."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this a Christian book?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Gilberto writes from his Christian faith. Each chapter opens with Scripture and the book includes prayers and reflection exercises. You do not need to be a churchgoer to read it, but faith is at the center of how he rebuilt."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this book only for men who were cheated on?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. This book is for any man who gave everything to a relationship and was left feeling like it wasn't enough — whether through betrayal, breakup, or being replaced."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What if it doesn't help me?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You're covered by a 30-day money-back guarantee. No questions asked. If you don't feel this book moved the needle for you, email us and we'll refund you in full."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the audiobook the full book or just a summary?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It's the complete book, word for word, read in a calm and direct voice designed for men going through exactly what you're going through."
-          }
+      "mainEntity": FAQ_EN.map((item) => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.a
         }
+      }))
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.gilberto-souza.com/en#guides",
+      "name": "Free Recovery Guides for Men After Betrayal",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "How to Get Over Being Cheated On", "url": "https://www.gilberto-souza.com/en/guides/how-to-get-over-being-cheated-on" },
+        { "@type": "ListItem", "position": 2, "name": "My Wife Left Me for Another Man: What to Do Now", "url": "https://www.gilberto-souza.com/en/guides/wife-left-me-for-another-man" },
+        { "@type": "ListItem", "position": 3, "name": "How to Stop Thinking About the Affair", "url": "https://www.gilberto-souza.com/en/guides/how-to-stop-thinking-about-the-affair" },
+        { "@type": "ListItem", "position": 4, "name": "Anger After Betrayal", "url": "https://www.gilberto-souza.com/en/guides/anger-after-betrayal" },
+        { "@type": "ListItem", "position": 5, "name": "Bible Verses for Betrayal", "url": "https://www.gilberto-souza.com/en/guides/bible-verses-for-betrayal" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Gilberto de Souza", "item": "https://www.gilberto-souza.com" },
+        { "@type": "ListItem", "position": 2, "name": "English Edition", "item": "https://www.gilberto-souza.com/en" }
       ]
     },
     {
@@ -174,9 +193,13 @@ export const jsonLdEn = {
       "@id": "https://www.gilberto-souza.com/en",
       "url": "https://www.gilberto-souza.com/en",
       "inLanguage": "en",
-      "name": "How to Overcome the Pain of Being Replaced by Someone Else — Gilberto de Souza",
-      "about": {
-        "@id": "https://www.gilberto-souza.com/en#book"
+      "name": "How to Overcome the Pain of Being Replaced by Someone Else | Gilberto de Souza",
+      "dateModified": BOOK_EN.updatedDate,
+      "isPartOf": { "@id": "https://www.gilberto-souza.com/#site" },
+      "about": { "@id": "https://www.gilberto-souza.com/en#book" },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["#hero-headline", "#geo-summary", "#chapters-overview"]
       }
     }
   ]

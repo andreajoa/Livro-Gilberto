@@ -10,7 +10,20 @@ const INIT = {
   es: "Hola hermano. Soy MAX — el asistente de Gilberto. Estoy aquí para responder cualquier pregunta sobre el libro. ¿Qué tienes en mente?"
 };
 
-export default function AIChatbotEN({ lang = 'en' }) {
+export default function AIChatbotEN({ lang = 'en', variant = 'default' }) {
+  const isEditorial = variant === 'editorial'
+  const accentBg = isEditorial ? 'linear-gradient(135deg, #E59A2E, #C97D16)' : 'linear-gradient(135deg, #00C4D4, #0099A8)'
+  const accentColor = isEditorial ? '#E59A2E' : '#00C4D4'
+  const accentInk = isEditorial ? '#09090B' : '#0D1B3E'
+  const panelBg = isEditorial ? 'linear-gradient(145deg, #111115, #09090B)' : 'linear-gradient(145deg, #0D1B3E, #152347)'
+  const panelBorder = isEditorial ? '1px solid rgba(229,154,46,0.38)' : '1px solid rgba(0,196,212,0.35)'
+  const [isMobileViewport, setIsMobileViewport] = useState(false)
+  useEffect(() => {
+    const check = () => setIsMobileViewport(window.innerWidth <= 768)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [messages, setMessages] = useState([{ id: 1, type: 'bot', content: INIT[lang] }]);
@@ -63,26 +76,18 @@ export default function AIChatbotEN({ lang = 'en' }) {
         initial={{ scale: 0 }} animate={{ scale: 1 }}
         onClick={() => { setIsOpen(true); setIsMinimized(false); }}
         whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+        aria-label="Open book assistant"
         style={{
-          position: 'fixed', bottom: typeof window !== 'undefined' && window.innerWidth <= 768 ? 110 : 24, right: window.innerWidth <= 768 ? 16 : 24,
-          width: 64, height: 64, borderRadius: 50,
-          background: 'linear-gradient(135deg, #00C4D4, #0099A8)',
+          position: 'fixed', bottom: isMobileViewport ? 86 : 24, right: isMobileViewport ? 16 : 24,
+          width: isEditorial ? 56 : 64, height: isEditorial ? 56 : 64, borderRadius: isEditorial ? 4 : 50,
+          background: accentBg,
           border: 'none',
-          boxShadow: '0 8px 32px rgba(0,196,212,0.5), 0 0 0 0 rgba(0,196,212,0.4)',
+          boxShadow: isEditorial ? '0 12px 32px rgba(229,154,46,0.34)' : '0 8px 32px rgba(0,196,212,0.5), 0 0 0 0 rgba(0,196,212,0.4)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           cursor: 'pointer', zIndex: 1000
         }}
       >
-        <Bot size={28} color="#0D1B3E" />
-        <motion.span
-          animate={{ scale: [1, 1.4, 1], opacity: [1, 0, 1] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          style={{
-            position: 'absolute', top: 4, right: 4,
-            width: 12, height: 12, borderRadius: 50,
-            background: '#00ff88', border: '2px solid #0D1B3E'
-          }}
-        />
+        <MessageCircle size={24} color={accentInk} />
       </motion.button>
 
       <AnimatePresence>
@@ -93,34 +98,34 @@ export default function AIChatbotEN({ lang = 'en' }) {
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', damping: 25 }}
             style={{
-              position: 'fixed', bottom: typeof window !== 'undefined' && window.innerWidth <= 768 ? 180 : 104, right: window.innerWidth <= 768 ? 16 : 24,
-              width: 'min(420px, calc(100vw - 48px))',
-              height: isMinimized ? 64 : 520,
-              background: 'linear-gradient(145deg, #0D1B3E, #152347)',
-              borderRadius: 16,
-              border: '1px solid rgba(0,196,212,0.35)',
-              boxShadow: '0 24px 80px rgba(0,0,0,0.7), 0 0 60px rgba(0,196,212,0.1)',
+              position: 'fixed', bottom: isMobileViewport ? 154 : 96, right: isMobileViewport ? 16 : 24,
+              width: 'min(400px, calc(100vw - 32px))',
+              height: isMinimized ? 64 : 500,
+              background: panelBg,
+              borderRadius: isEditorial ? 4 : 16,
+              border: panelBorder,
+              boxShadow: '0 24px 80px rgba(0,0,0,0.75)',
               display: 'flex', flexDirection: 'column',
               zIndex: 1001, overflow: 'hidden'
             }}
           >
             <div style={{
               padding: '14px 18px',
-              background: 'linear-gradient(180deg, rgba(0,196,212,0.12) 0%, transparent 100%)',
+              background: isEditorial ? 'rgba(229,154,46,0.08)' : 'linear-gradient(180deg, rgba(0,196,212,0.12) 0%, transparent 100%)',
               borderBottom: '1px solid rgba(255,255,255,0.08)',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{
-                  width: 42, height: 42, borderRadius: 50,
-                  background: 'linear-gradient(135deg, #00C4D4, #0099A8)',
+                  width: 38, height: 38, borderRadius: isEditorial ? 2 : 50,
+                  background: accentBg,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 20
-                }}>💪</div>
+                  color: accentInk, fontWeight: 800, fontSize: 13
+                }}>GS</div>
                 <div>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: '#fff', margin: 0 }}>MAX</p>
-                  <p style={{ fontSize: 11, color: '#00C4D4', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <span style={{ width: 6, height: 6, background: '#00ff88', borderRadius: 50, display: 'inline-block' }} />
+                  <p style={{ fontSize: 14, fontWeight: 700, color: '#fff', margin: 0 }}>Book Assistant</p>
+                  <p style={{ fontSize: 11, color: accentColor, margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <span style={{ width: 6, height: 6, background: accentColor, borderRadius: 50, display: 'inline-block' }} />
                     {onlineText}
                   </p>
                 </div>
