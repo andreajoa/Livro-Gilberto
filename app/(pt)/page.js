@@ -6,7 +6,17 @@ import { jsonLdPt } from '@/src/lib/seoData'
 export const metadata = {
   alternates: {
     canonical: '/',
-    languages: { 'pt-BR': '/', en: '/en', es: '/es', 'x-default': '/en' },
+    languages: {
+      'pt-BR': '/',
+      en: '/en',
+      'en-US': '/en',
+      'en-CA': '/en',
+      'en-GB': '/en',
+      'en-AU': '/en',
+      'en-NZ': '/en',
+      es: '/es',
+      'x-default': '/en',
+    },
   },
 }
 
