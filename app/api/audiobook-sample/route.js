@@ -5,6 +5,8 @@ export const dynamic = 'force-dynamic'
 const SAMPLE_SECONDS = 50
 const FADE_SECONDS = 2.5
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6 // 6 hours in-memory cache
+const DEFAULT_R2_BASE = 'https://pub-759249f9c01040749acb04ae6efb3a00.r2.dev'
+const R2_USER_AGENT = 'Mozilla/5.0 (compatible; GilbertoSouzaBookPreview/1.0)'
 
 const sampleCache = new Map()
 
@@ -39,13 +41,24 @@ function parseWavHeader(buf) {
     const bodyStart = offset + 8
 
     if (id === 'fmt ' && bodyStart + 16 <= buf.length) {
+      const audioFormat = buf.readUInt16LE(bodyStart)
+      const numChannels = buf.readUInt16LE(bodyStart + 2)
+      const sampleRate = buf.readUInt32LE(bodyStart + 4)
+      const rawByteRate = buf.readUInt32LE(bodyStart + 8)
+      const blockAlign = buf.readUInt16LE(bodyStart + 12) || Math.max(1, numChannels * 2)
+      const bitsPerSample = buf.readUInt16LE(bodyStart + 14)
+      // Recompute true PCM byteRate to guard against generators that miswrite byteRate
+      const byteRate = audioFormat === 1 && sampleRate > 0 && blockAlign > 0
+        ? sampleRate * blockAlign
+        : rawByteRate
+
       fmt = {
-        audioFormat: buf.readUInt16LE(bodyStart),
-        numChannels: buf.readUInt16LE(bodyStart + 2),
-        sampleRate: buf.readUInt32LE(bodyStart + 4),
-        byteRate: buf.readUInt32LE(bodyStart + 8),
-        blockAlign: buf.readUInt16LE(bodyStart + 12),
-        bitsPerSample: buf.readUInt16LE(bodyStart + 14),
+        audioFormat,
+        numChannels,
+        sampleRate,
+        byteRate,
+        blockAlign,
+        bitsPerSample,
       }
     } else if (id === 'data') {
       dataOffset = bodyStart
@@ -106,10 +119,13 @@ async function loadTrimmedSample(lang) {
   }
 
   const upper = lang.toUpperCase()
-  const baseUrl = (process.env.R2_BASE_URL || process.env.NEXT_PUBLIC_R2_BASE_URL || '').replace(/\/$/, '')
-  if (!baseUrl) return null
+  const baseUrl = (
+    process.env.R2_BASE_URL ||
+    process.env.NEXT_PUBLIC_R2_BASE_URL ||
+    DEFAULT_R2_BASE
+  ).replace(/\/+$/, '')
 
-  const folder = process.env[`AUDIO_${upper}_FOLDER`] || upper
+  const folder = String(process.env[`AUDIO_${upper}_FOLDER`] || upper).replace(/^\/+|\/+$/g, '')
   const candidates = ['00 download.wav', 'download (1).wav']
 
   let sourceUrl = ''
@@ -118,7 +134,10 @@ async function loadTrimmedSample(lang) {
   for (const name of candidates) {
     const candidateUrl = `${baseUrl}/${encodeObjectKey(`${folder}/${name}`)}`
     const res = await fetch(candidateUrl, {
-      headers: { Range: 'bytes=0-4095' },
+      headers: {
+        Range: 'bytes=0-4095',
+        'User-Agent': R2_USER_AGENT,
+      },
       cache: 'no-store',
     })
     if (res.ok || res.status === 206) {
@@ -148,7 +167,10 @@ async function loadTrimmedSample(lang) {
     const rangeEnd = wav.dataOffset + alignedBytes - 1
 
     const dataRes = await fetch(sourceUrl, {
-      headers: { Range: `bytes=${rangeStart}-${rangeEnd}` },
+      headers: {
+        Range: `bytes=${rangeStart}-${rangeEnd}`,
+        'User-Agent': R2_USER_AGENT,
+      },
       cache: 'no-store',
     })
 
@@ -169,9 +191,11 @@ async function loadTrimmedSample(lang) {
     finalBuffer = buildCanonicalWav(wav, pcmAligned)
     contentType = 'audio/wav'
   } else {
-    // Fallback for MP3/M4A encoded files stored under the same key
     const fallbackRes = await fetch(sourceUrl, {
-      headers: { Range: 'bytes=0-850000' },
+      headers: {
+        Range: 'bytes=0-850000',
+        'User-Agent': R2_USER_AGENT,
+      },
       cache: 'no-store',
     })
     if (!fallbackRes.ok && fallbackRes.status !== 206) return null
@@ -243,7 +267,7 @@ export async function GET(request) {
 
     if (!entry) {
       return NextResponse.json(
-        { error: 'Audiobook preview not available in this environment' },
+        { error: 'Audiobook preview not available' },
         { status: 404 }
       )
     }
