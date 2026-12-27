@@ -1,3 +1,4 @@
+import MetaConsent from '../MetaConsent'
 import { Newsreader, DM_Sans, IBM_Plex_Mono } from 'next/font/google'
 import '../globals.css'
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${newsreader.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}>
       <body style={{ backgroundColor: '#09090B', color: '#F4EFE6', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {children}
+        <MetaConsent lang="en" />
       </body>
     </html>
   )

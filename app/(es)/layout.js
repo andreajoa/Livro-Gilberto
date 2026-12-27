@@ -1,3 +1,4 @@
+import MetaConsent from '../MetaConsent'
 import '../globals.css'
 
 export const metadata = {
@@ -11,6 +12,7 @@ export default function RootLayout({ children }) {
     <html lang="es">
       <body style={{ backgroundColor: '#0D1B3E', color: '#FFFFFF', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {children}
+        <MetaConsent lang="es" />
       </body>
     </html>
   )

@@ -34,6 +34,7 @@ export default function EnPrivacyPage() {
             </section>
             <section>
               <h2 style={{ fontFamily: 'var(--en-serif)', fontSize: 24, color: 'var(--en-ink)', marginBottom: 8 }}>3. Payment Security &amp; Third Parties</h2>
+              <p>With your permission, the Meta Pixel shares page and content views, URLs, IP addresses and browser identifiers with Meta for ad measurement and personalized advertising. Select Cookies and then Decline on the home page to withdraw consent.</p>
               <p>All payments are encrypted and processed by Stripe. If you choose to purchase the printed paperback on Amazon or Barnes &amp; Noble, your transaction is governed by their respective privacy policies.</p>
             </section>
             <section>

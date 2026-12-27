@@ -1,3 +1,4 @@
+import MetaConsent from '../MetaConsent'
 import '../globals.css'
 
 const SITE = 'https://www.gilberto-souza.com'
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
     <html lang="pt-BR">
       <body style={{ backgroundColor: '#0D1B3E', color: '#FFFFFF', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         {children}
+        <MetaConsent lang="pt" />
       </body>
     </html>
   )
